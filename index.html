@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مخبز السدرة - ALSEDRA Sweets & Cakes</title>
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top"><div class="brand"><img src="assets/img/logo.jpg" alt="ALSEDRA"><div><h1>مخبز السدرة</h1><p>ALSEDRA - SWEETS & CAKES</p></div></div>
+<nav><button onclick="showSection('home')">الرئيسية</button><button onclick="showSection('shop')">المنتجات</button><button onclick="showSection('cart')">السلة <span id="cartCount">0</span></button><button onclick="showSection('contact')">تواصل</button><button class="adminBtn" onclick="openAdmin()">لوحة الإدارة</button></nav></header>
+<section id="home" class="page"><div class="hero"><img src="assets/img/cover.jpg" alt="غلاف مخبز السدرة"><div class="heroText"><h2>الطعم الطازج كل يوم</h2><p>فينو - كيك - بيتيفور - معجنات - قرشلة - سينابون</p><p>غزة - السدرة، بجوار معصرة صبرة | تواصل: <b>0595555703</b></p><button onclick="showSection('shop')">تصفح المنتجات</button></div></div>
+<div class="cats" id="cats"></div><div class="note">الصور تجريبية قابلة للاستبدال من لوحة الإدارة، وليست صورا أصلية للمخبز.</div></section>
+<section id="shop" class="page hidden"><h2>المنتجات</h2><input id="search" placeholder="ابحث عن منتج..." oninput="render()"><select id="filter" onchange="render()"><option value="">كل الأقسام</option></select><div id="grid" class="grid"></div></section>
+<section id="product" class="page hidden"><div id="detail"></div><button onclick="showSection('shop')">رجوع</button></section>
+<section id="cart" class="page hidden"><h2>سلة المشتريات</h2><div id="cartItems"></div><div id="cartTotal"></div>
+<h3>بيانات الطلب</h3><input id="custName" placeholder="اسم الزبون"><input id="custAddr" placeholder="العنوان"><textarea id="custNote" placeholder="ملاحظات"></textarea>
+<button class="wa" onclick="orderWhatsApp()">إتمام الطلب عبر واتساب</button><p>الطلبات ترسل إلى واتساب: <b>+972595555704</b> | رقم التواصل: <b>0595555703</b></p></section>
+<section id="contact" class="page hidden"><h2>تواصل معنا</h2><p>الموقع: غزة - السدرة، بجوار معصرة صبرة</p><p>رقم التواصل: 0595555703</p><p>واتساب الطلبات: +972595555704</p><a class="wa" target="_blank" href="https://wa.me/972595555704">فتح واتساب</a></section>
+<section id="admin" class="page hidden"><div id="loginBox"><h2>لوحة الإدارة</h2><p>أدخل كلمة مرور الإدارة. تضبط من متغير البيئة عند النشر، وليست موجودة داخل الملفات.</p><input id="adminPass" type="password" placeholder="كلمة المرور"><button onclick="loginAdmin()">دخول</button><p id="loginMsg"></p></div>
+<div id="adminPanel" class="hidden"><h2>إدارة المنتجات</h2><button onclick="logoutAdmin()">تسجيل خروج</button>
+<form onsubmit="return saveProduct(event)"><input id="pName" placeholder="اسم المنتج" required><select id="pCat"></select><textarea id="pDesc" placeholder="الوصف"></textarea><input id="pPrice" type="number" step="0.01" placeholder="السعر"><label><input type="checkbox" id="pApproved"> السعر معتمد</label><input id="pImg" type="file" accept="image/*"><button>حفظ المنتج</button></form>
+<div id="adminList"></div><p>لتغيير كلمة المرور: عدل متغير ADMIN_PASSWORD في إعدادات Vercel / ملف .env المحلي، ثم أعد النشر.</p></div></section>
+<footer>مخبز السدرة - ALSEDRA Sweets & Cakes | غزة - السدرة، بجوار معصرة صبرة | 0595555703</footer>
+<script src="app.js"></script></body></html>
